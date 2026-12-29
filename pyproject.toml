@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pushary-google-adk"
+version = "0.1.0"
+description = "Phone approvals for Google ADK agents. Your agent asks, a person taps Approve or Deny. Miss the push and Pushary can call them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pushary", email = "business@pushary.com" }]
+keywords = ["google-adk", "adk", "adk-plugin", "human-in-the-loop", "ai-agents", "approvals", "approval", "tool-approval", "tool-confirmation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = ["pushary>=2.17.0,<3", "google-adk>=1.27,<3,!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,!=2.10.*"]
+
+[project.urls]
+Homepage = "https://pushary.com"
+Documentation = "https://pushary.com/docs/agents/adapters"
+Repository = "https://github.com/Pushary/pushary-google-adk"
+Issues = "https://github.com/Pushary/pushary-google-adk/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "mypy>=1.15"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pushary_google_adk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pushary_google_adk", "README.md", "LICENSE", "tests", "examples"]
+
+[tool.mypy]
+strict = true
+files = ["src/pushary_google_adk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
